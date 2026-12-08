@@ -2,10 +2,10 @@ package com.example.ternakku.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val TernakGreen = Color(0xFF246B43)
+val TernakDarkGreen = Color(0xFF192E21)
+val TernakLightGreen = Color(0xFFDCEEDC)
+val TernakBackground = Color(0xFFF7FAF6)
+val TernakWhite = Color(0xFFFFFFFF)
+val TernakOutline = Color(0xFFBCC9BC)
+val TernakError = Color(0xFFBA1A1A)
