@@ -143,7 +143,11 @@ fun FormHewan(
             modifier = Modifier.fillMaxWidth()
         )
 
-        // 2. Jenis Hewan (Dropdown)
+        // 2. Jenis Hewan (Editable Combobox / Custom Input)
+        val filteredOpsiJenis = remember(detail.jenis) {
+            opsiJenis.filter { it.contains(detail.jenis, ignoreCase = true) }
+        }
+
         ExposedDropdownMenuBox(
             expanded = jenisExpanded,
             onExpandedChange = {
@@ -153,9 +157,12 @@ fun FormHewan(
 
             OutlinedTextField(
                 value = detail.jenis,
-                onValueChange = {},
-                readOnly = true,
+                onValueChange = { newValue ->
+                    onValueChange(detail.copy(jenis = newValue))
+                    if (enabled) jenisExpanded = true
+                },
                 enabled = enabled,
+                singleLine = true,
                 label = { Text(stringResource(R.string.jenis)) },
                 placeholder = {
                     Text(stringResource(R.string.jenis_hint))
@@ -168,19 +175,19 @@ fun FormHewan(
                 modifier = Modifier
                     .menuAnchor(
                         ExposedDropdownMenuAnchorType
-                            .PrimaryNotEditable
+                            .PrimaryEditable
                     )
                     .fillMaxWidth()
             )
 
             ExposedDropdownMenu(
-                expanded = jenisExpanded,
+                expanded = jenisExpanded && filteredOpsiJenis.isNotEmpty(),
                 onDismissRequest = {
                     jenisExpanded = false
                 }
             ) {
 
-                opsiJenis.forEach { jenis ->
+                filteredOpsiJenis.forEach { jenis ->
 
                     DropdownMenuItem(
                         text = { Text(jenis) },
