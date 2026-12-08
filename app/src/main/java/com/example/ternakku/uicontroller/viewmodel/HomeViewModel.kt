@@ -35,6 +35,9 @@ class HomeViewModel(
     var searchQuery by mutableStateOf("")
         private set
 
+    var selectedFilter by mutableStateOf("semua")
+        private set
+
     private var searchJob: Job? = null
 
     init {
@@ -50,6 +53,10 @@ class HomeViewModel(
         searchQuery = query
 
         loadData(400)
+    }
+
+    fun updateFilter(filter: String) {
+        selectedFilter = filter
     }
 
     private fun loadData(delayMillis: Long) {

@@ -63,6 +63,8 @@
     <string name="unknown_date">Tidak diketahui</string>
 
     <!-- Status -->
+    <string name="total">Total</string>
+    <string name="filter_semua">Semua</string>
     <string name="tersedia">Tersedia</string>
     <string name="terjual">Terjual</string>
 

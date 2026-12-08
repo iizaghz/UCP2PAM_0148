@@ -38,6 +38,17 @@ fun HomeScreen(
         mutableStateOf(false)
     }
 
+    val (totalCount, tersediaCount, terjualCount) = remember(viewModel.statusUIHewan) {
+        when (val status = viewModel.statusUIHewan) {
+            is StatusUIHewan.Success -> Triple(
+                status.dataHewan.size,
+                status.dataHewan.count { it.status.equals("tersedia", ignoreCase = true) },
+                status.dataHewan.count { it.status.equals("terjual", ignoreCase = true) }
+            )
+            else -> Triple(0, 0, 0)
+        }
+    }
+
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.getHewan()
     }
@@ -80,33 +91,36 @@ fun HomeScreen(
             Surface(
                 color =
                     MaterialTheme.colorScheme.primary,
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
 
                 Column(
-                    modifier = Modifier.padding(20.dp)
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
                 ) {
 
                     Text(
                         stringResource(R.string.greeting, username),
+                        style = MaterialTheme.typography.labelMedium,
                         color = Color.White.copy(
                             alpha = 0.85f
                         )
                     )
 
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(2.dp))
 
                     Text(
                         stringResource(R.string.catalog_title),
-                        style = MaterialTheme.typography
-                            .headlineSmall,
+                        style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
 
+                    Spacer(Modifier.height(2.dp))
+
                     Text(
                         stringResource(R.string.catalog_description),
+                        style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(
                             alpha = 0.85f
                         )
@@ -114,19 +128,24 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(12.dp))
 
+            // 1. Pencarian Hewan (Lebih sempit/ringkas)
             OutlinedTextField(
                 value = viewModel.searchQuery,
                 onValueChange =
                     viewModel::updateSearch,
                 placeholder = {
-                    Text(stringResource(R.string.search_placeholder))
+                    Text(
+                        stringResource(R.string.search_placeholder),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
                 },
                 leadingIcon = {
                     Icon(
                         Icons.Default.Search,
-                        contentDescription = stringResource(R.string.search)
+                        contentDescription = stringResource(R.string.search),
+                        modifier = Modifier.size(20.dp)
                     )
                 },
                 trailingIcon = {
@@ -141,17 +160,31 @@ fun HomeScreen(
                             Icon(
                                 Icons.Default.Clear,
                                 contentDescription =
-                                    stringResource(R.string.clear_search)
+                                    stringResource(R.string.clear_search),
+                                modifier = Modifier.size(18.dp)
                             )
                         }
                     }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
             )
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
+
+            // 3. Filter Status (Semua, Tersedia, Terjual) di bawah Pencarian
+            FilterStatusRow(
+                selectedFilter = viewModel.selectedFilter,
+                onFilterSelect = viewModel::updateFilter,
+                totalCount = totalCount,
+                tersediaCount = tersediaCount,
+                terjualCount = terjualCount
+            )
+
+            Spacer(Modifier.height(10.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -198,7 +231,19 @@ fun HomeScreen(
 
                     is StatusUIHewan.Success -> {
 
-                        if (status.dataHewan.isEmpty()) {
+                        val filteredHewan = remember(status.dataHewan, viewModel.selectedFilter) {
+                            when (viewModel.selectedFilter) {
+                                "tersedia" -> status.dataHewan.filter {
+                                    it.status.equals("tersedia", ignoreCase = true)
+                                }
+                                "terjual" -> status.dataHewan.filter {
+                                    it.status.equals("terjual", ignoreCase = true)
+                                }
+                                else -> status.dataHewan
+                            }
+                        }
+
+                        if (filteredHewan.isEmpty()) {
 
                             Box(
                                 modifier = Modifier.fillMaxSize(),
@@ -207,8 +252,8 @@ fun HomeScreen(
 
                                 Text(
                                     if (
-                                        viewModel.searchQuery
-                                            .isNotBlank()
+                                        viewModel.searchQuery.isNotBlank() ||
+                                        viewModel.selectedFilter != "semua"
                                     )
                                         stringResource(R.string.search_empty)
                                     else
@@ -226,7 +271,7 @@ fun HomeScreen(
                             ) {
 
                                 items(
-                                    status.dataHewan,
+                                    filteredHewan,
                                     key = { it.id }
                                 ) { hewan ->
 
@@ -398,6 +443,52 @@ fun StatusHewan(status: String) {
             ),
 
             style = MaterialTheme.typography.labelSmall
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FilterStatusRow(
+    selectedFilter: String,
+    onFilterSelect: (String) -> Unit,
+    totalCount: Int,
+    tersediaCount: Int,
+    terjualCount: Int,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(
+            selected = selectedFilter == "semua",
+            onClick = { onFilterSelect("semua") },
+            label = { Text("${stringResource(R.string.filter_semua)} ($totalCount)") },
+            shape = RoundedCornerShape(20.dp),
+            leadingIcon = if (selectedFilter == "semua") {
+                { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+            } else null
+        )
+
+        FilterChip(
+            selected = selectedFilter == "tersedia",
+            onClick = { onFilterSelect("tersedia") },
+            label = { Text("${stringResource(R.string.tersedia)} ($tersediaCount)") },
+            shape = RoundedCornerShape(20.dp),
+            leadingIcon = if (selectedFilter == "tersedia") {
+                { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+            } else null
+        )
+
+        FilterChip(
+            selected = selectedFilter == "terjual",
+            onClick = { onFilterSelect("terjual") },
+            label = { Text("${stringResource(R.string.terjual)} ($terjualCount)") },
+            shape = RoundedCornerShape(20.dp),
+            leadingIcon = if (selectedFilter == "terjual") {
+                { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+            } else null
         )
     }
 }
