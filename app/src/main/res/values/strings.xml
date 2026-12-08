@@ -1,3 +1,97 @@
 <resources>
-    <string name="app_name">TernakKu</string>
+
+    <!-- Identitas aplikasi -->
+    <string name="app_name">TernakKU</string>
+    <string name="app_subtitle">Manajemen katalog peternakan</string>
+    <string name="app_footer">TernakKU • Livestock Management</string>
+
+    <!-- Judul halaman -->
+    <string name="title_login">Masuk</string>
+    <string name="title_home">TernakKU</string>
+    <string name="entry_hewan">Tambah Hewan</string>
+    <string name="detail_hewan">Detail Hewan</string>
+    <string name="edit_hewan">Edit Hewan</string>
+
+    <!-- Login -->
+    <string name="welcome">Selamat datang</string>
+    <string name="login_description">Masuk untuk mengelola data ternak.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="btn_login">Masuk</string>
+    <string name="show_password">Tampilkan password</string>
+    <string name="hide_password">Sembunyikan password</string>
+    <string name="login_required">Email dan password wajib diisi</string>
+
+    <!-- Home -->
+    <string name="greeting">Selamat datang, %1$s</string>
+    <string name="catalog_title">Katalog Peternakan</string>
+    <string name="catalog_description">Kelola data hewan ternak Anda.</string>
+    <string name="list_hewan">Daftar Hewan</string>
+    <string name="search">Cari</string>
+    <string name="search_placeholder">Cari hewan ternak...</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="refresh">Muat ulang</string>
+    <string name="search_empty">Hewan tidak ditemukan</string>
+    <string name="deskripsi_no_item">Belum ada data hewan. Tekan tombol tambah untuk menambahkan data.</string>
+    <string name="view_detail">Lihat detail</string>
+
+    <!-- Form hewan -->
+    <string name="form_title">Informasi ternak</string>
+    <string name="form_description">Lengkapi informasi hewan ternak berikut.</string>
+    <string name="nama">Nama hewan</string>
+    <string name="jenis">Jenis hewan</string>
+    <string name="tanggal_lahir">Tanggal lahir</string>
+    <string name="harga">Harga</string>
+    <string name="status">Status</string>
+    <string name="nama_hint">Contoh: Sapi Limosin</string>
+    <string name="jenis_hint">Contoh: Sapi</string>
+    <string name="tanggal_hint">YYYY-MM-DD</string>
+    <string name="tanggal_optional">Opsional, format YYYY-MM-DD</string>
+    <string name="tanggal_invalid">Tanggal tidak valid</string>
+    <string name="harga_hint">Masukkan harga tanpa titik atau koma</string>
+    <string name="rupiah_prefix">Rp</string>
+    <string name="required_field">* Wajib diisi</string>
+
+    <!-- Detail hewan -->
+    <string name="id_hewan">ID Hewan</string>
+    <string name="id_hewan_format">#%1$d</string>
+    <string name="nama1">Nama Hewan</string>
+    <string name="jenis1">Jenis Hewan</string>
+    <string name="tanggal_lahir1">Tanggal Lahir</string>
+    <string name="harga1">Harga Hewan</string>
+    <string name="status1">Status Hewan</string>
+    <string name="unknown_date">Tidak diketahui</string>
+
+    <!-- Status -->
+    <string name="tersedia">Tersedia</string>
+    <string name="terjual">Terjual</string>
+
+    <!-- Tombol -->
+    <string name="back">Kembali</string>
+    <string name="btn_submit">Simpan Hewan</string>
+    <string name="btn_update">Simpan Perubahan</string>
+    <string name="delete">Hapus Hewan</string>
+    <string name="update">Edit Hewan</string>
+    <string name="no">Tidak</string>
+    <string name="yes">Ya</string>
+    <string name="cancel">Batal</string>
+    <string name="confirm_delete">Hapus</string>
+    <string name="retry">Coba Lagi</string>
+
+    <!-- Dialog hapus -->
+    <string name="attention">Perhatian!</string>
+    <string name="tanya">Hapus hewan?</string>
+    <string name="delete_description">Data %1$s akan dihapus secara permanen.</string>
+
+    <!-- Logout -->
+    <string name="logout">Keluar</string>
+    <string name="logout_title">Keluar dari akun?</string>
+    <string name="logout_description">Anda harus login kembali untuk mengelola ternak.</string>
+
+    <!-- Loading dan error -->
+    <string name="loading">Memuat data...</string>
+    <string name="gagal">Gagal memuat data</string>
+    <string name="network_error">Tidak dapat terhubung ke server</string>
+    <string name="general_error">Terjadi kesalahan</string>
+
 </resources>

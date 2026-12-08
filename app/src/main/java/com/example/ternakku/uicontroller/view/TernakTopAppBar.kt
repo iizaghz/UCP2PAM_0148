@@ -11,6 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import java.util.Locale
+import com.example.ternakku.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.dimensionResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,8 +37,8 @@ fun TernakTopAppBar(
                 ) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Kembali"
-                    )
+                        contentDescription =
+                            stringResource(R.string.back)                    )
                 }
             }
         },
@@ -46,8 +49,8 @@ fun TernakTopAppBar(
                 IconButton(onClick = onLogout) {
                     Icon(
                         Icons.AutoMirrored.Filled.ExitToApp,
-                        contentDescription = "Logout"
-                    )
+                        contentDescription =
+                            stringResource(R.string.logout)                    )
                 }
             }
         },
@@ -102,17 +105,22 @@ fun ErrorContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(
+                dimensionResource(R.dimen.padding_24)
+            ),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
         Text(message)
 
-        Spacer(Modifier.height(12.dp))
-
+        Spacer(
+            Modifier.height(
+                dimensionResource(R.dimen.spacing_large)
+            )
+        )
         Button(onClick = onRetry) {
-            Text("Coba Lagi")
+            Text(stringResource(R.string.retry))
         }
     }
 }

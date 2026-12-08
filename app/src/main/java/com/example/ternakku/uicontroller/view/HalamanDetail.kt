@@ -11,12 +11,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.viewmodel.*
 
 @Composable
@@ -49,7 +51,7 @@ fun DetailHewanScreen(
         topBar = {
 
             TernakTopAppBar(
-                title = "Detail Hewan",
+                title = stringResource(R.string.detail_hewan),
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
@@ -159,23 +161,23 @@ fun DetailHewanScreen(
                             ) {
 
                                 DetailItem(
-                                    "ID Hewan",
-                                    "#${hewan.id}"
+                                    stringResource(R.string.id_hewan),
+                                    stringResource(R.string.id_hewan_format, hewan.id)
                                 )
 
                                 HorizontalDivider()
 
                                 DetailItem(
-                                    "Jenis Hewan",
+                                    stringResource(R.string.jenis1),
                                     hewan.jenis
                                 )
 
                                 HorizontalDivider()
 
                                 DetailItem(
-                                    "Tanggal Lahir",
+                                    stringResource(R.string.tanggal_lahir1),
                                     hewan.tanggal_lahir
-                                        ?: "Tidak diketahui"
+                                        ?: stringResource(R.string.unknown_date)
                                 )
                             }
                         }
@@ -207,7 +209,7 @@ fun DetailHewanScreen(
 
                             Spacer(Modifier.width(8.dp))
 
-                            Text("Edit Hewan")
+                            Text(stringResource(R.string.update))
                         }
 
                         OutlinedButton(
@@ -245,7 +247,7 @@ fun DetailHewanScreen(
 
                                 Spacer(Modifier.width(8.dp))
 
-                                Text("Hapus Hewan")
+                                Text(stringResource(R.string.delete))
                             }
                         }
                     }
@@ -257,12 +259,12 @@ fun DetailHewanScreen(
                                 showDeleteDialog = false
                             },
                             title = {
-                                Text("Hapus hewan?")
+                                Text(stringResource(R.string.tanya))
                             },
                             text = {
 
                                 Text(
-                                    "Data ${hewan.nama} akan dihapus secara permanen."
+                                    stringResource(R.string.delete_description, hewan.nama)
                                 )
                             },
                             confirmButton = {
@@ -279,7 +281,7 @@ fun DetailHewanScreen(
                                 ) {
 
                                     Text(
-                                        "Hapus",
+                                        stringResource(R.string.confirm_delete),
                                         color =
                                             MaterialTheme
                                                 .colorScheme
@@ -295,7 +297,7 @@ fun DetailHewanScreen(
                                             false
                                     }
                                 ) {
-                                    Text("Batal")
+                                    Text(stringResource(R.string.cancel))
                                 }
                             }
                         )

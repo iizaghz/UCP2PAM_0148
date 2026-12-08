@@ -12,12 +12,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.modeldata.DataHewan
 import com.example.ternakku.uicontroller.viewmodel.*
 
@@ -45,7 +47,7 @@ fun HomeScreen(
         topBar = {
 
             TernakTopAppBar(
-                title = "TernakKU",
+                title = stringResource(R.string.title_home),
                 onLogout = {
                     showLogoutDialog = true
                 }
@@ -62,7 +64,7 @@ fun HomeScreen(
                         contentDescription = null
                     )
                 },
-                text = { Text("Tambah Hewan") }
+                text = { Text(stringResource(R.string.entry_hewan)) }
             )
         }
 
@@ -87,7 +89,7 @@ fun HomeScreen(
                 ) {
 
                     Text(
-                        "Selamat datang, $username",
+                        stringResource(R.string.greeting, username),
                         color = Color.White.copy(
                             alpha = 0.85f
                         )
@@ -96,7 +98,7 @@ fun HomeScreen(
                     Spacer(Modifier.height(6.dp))
 
                     Text(
-                        "Katalog Peternakan",
+                        stringResource(R.string.catalog_title),
                         style = MaterialTheme.typography
                             .headlineSmall,
                         fontWeight = FontWeight.Bold,
@@ -104,7 +106,7 @@ fun HomeScreen(
                     )
 
                     Text(
-                        "Kelola data hewan ternak Anda.",
+                        stringResource(R.string.catalog_description),
                         color = Color.White.copy(
                             alpha = 0.85f
                         )
@@ -119,12 +121,12 @@ fun HomeScreen(
                 onValueChange =
                     viewModel::updateSearch,
                 placeholder = {
-                    Text("Cari hewan ternak...")
+                    Text(stringResource(R.string.search_placeholder))
                 },
                 leadingIcon = {
                     Icon(
                         Icons.Default.Search,
-                        contentDescription = "Cari"
+                        contentDescription = stringResource(R.string.search)
                     )
                 },
                 trailingIcon = {
@@ -139,7 +141,7 @@ fun HomeScreen(
                             Icon(
                                 Icons.Default.Clear,
                                 contentDescription =
-                                    "Hapus pencarian"
+                                    stringResource(R.string.clear_search)
                             )
                         }
                     }
@@ -159,7 +161,7 @@ fun HomeScreen(
             ) {
 
                 Text(
-                    "Daftar Hewan",
+                    stringResource(R.string.list_hewan),
                     style =
                         MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
@@ -170,7 +172,7 @@ fun HomeScreen(
                 ) {
                     Icon(
                         Icons.Default.Refresh,
-                        contentDescription = "Muat ulang"
+                        contentDescription = stringResource(R.string.refresh)
                     )
                 }
             }
@@ -208,9 +210,9 @@ fun HomeScreen(
                                         viewModel.searchQuery
                                             .isNotBlank()
                                     )
-                                        "Hewan tidak ditemukan"
+                                        stringResource(R.string.search_empty)
                                     else
-                                        "Belum ada data hewan"
+                                        stringResource(R.string.deskripsi_no_item)
                                 )
                             }
 
@@ -251,10 +253,10 @@ fun HomeScreen(
             onDismissRequest = {
                 showLogoutDialog = false
             },
-            title = { Text("Keluar dari akun?") },
+            title = { Text(stringResource(R.string.logout_title)) },
             text = {
                 Text(
-                    "Anda harus login kembali untuk mengelola ternak."
+                    stringResource(R.string.logout_description)
                 )
             },
             confirmButton = {
@@ -265,7 +267,7 @@ fun HomeScreen(
                         onLogout()
                     }
                 ) {
-                    Text("Keluar")
+                    Text(stringResource(R.string.logout))
                 }
             },
             dismissButton = {
@@ -275,7 +277,7 @@ fun HomeScreen(
                         showLogoutDialog = false
                     }
                 ) {
-                    Text("Batal")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -359,7 +361,7 @@ fun KartuHewan(
 
             Icon(
                 Icons.Default.ChevronRight,
-                contentDescription = "Lihat detail"
+                contentDescription = stringResource(R.string.view_detail)
             )
         }
     }
@@ -380,7 +382,10 @@ fun StatusHewan(status: String) {
     ) {
 
         Text(
-            if (tersedia) "Tersedia" else "Terjual",
+            if (tersedia)
+                stringResource(R.string.tersedia)
+            else
+                stringResource(R.string.terjual),
             color =
                 if (tersedia)
                     Color(0xFF246B43)

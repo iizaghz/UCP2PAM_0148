@@ -8,9 +8,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.viewmodel.DetailHewan
 import com.example.ternakku.uicontroller.viewmodel.UIStateHewan
 import com.example.ternakku.uicontroller.viewmodel.tanggalValid
@@ -43,14 +45,14 @@ fun FormHewan(
     ) {
 
         Text(
-            "Informasi ternak",
+            stringResource(R.string.form_title),
             style =
                 MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
 
         Text(
-            "Lengkapi informasi hewan ternak berikut."
+            stringResource(R.string.form_description)
         )
 
         OutlinedTextField(
@@ -60,9 +62,9 @@ fun FormHewan(
                     detail.copy(nama = it)
                 )
             },
-            label = { Text("Nama hewan") },
+            label = { Text(stringResource(R.string.nama)) },
             placeholder = {
-                Text("Contoh: Sapi Limosin")
+                Text(stringResource(R.string.nama_hint))
             },
             singleLine = true,
             enabled = enabled,
@@ -77,9 +79,9 @@ fun FormHewan(
                     detail.copy(jenis = it)
                 )
             },
-            label = { Text("Jenis hewan") },
+            label = { Text(stringResource(R.string.jenis)) },
             placeholder = {
-                Text("Contoh: Sapi")
+                Text(stringResource(R.string.jenis_hint))
             },
             singleLine = true,
             enabled = enabled,
@@ -100,9 +102,9 @@ fun FormHewan(
                     )
                 }
             },
-            label = { Text("Tanggal lahir") },
+            label = { Text(stringResource(R.string.tanggal_lahir)) },
             placeholder = {
-                Text("YYYY-MM-DD")
+                Text(stringResource(R.string.tanggal_hint))
             },
             supportingText = {
 
@@ -112,9 +114,9 @@ fun FormHewan(
                             detail.tanggalLahir
                         )
                     )
-                        "Tanggal tidak valid"
+                        stringResource(R.string.tanggal_invalid)
                     else
-                        "Opsional, format YYYY-MM-DD"
+                        stringResource(R.string.tanggal_optional)
                 )
             },
             isError = !tanggalValid(
@@ -140,8 +142,8 @@ fun FormHewan(
                     )
                 }
             },
-            label = { Text("Harga") },
-            prefix = { Text("Rp ") },
+            label = { Text(stringResource(R.string.harga)) },
+            prefix = { Text(stringResource(R.string.rupiah_prefix) + " ") },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Number
             ),
@@ -151,7 +153,7 @@ fun FormHewan(
             supportingText = {
 
                 Text(
-                    "Masukkan harga tanpa titik atau koma"
+                    stringResource(R.string.harga_hint)
                 )
             },
             singleLine = true,
@@ -170,14 +172,14 @@ fun FormHewan(
             OutlinedTextField(
                 value =
                     if (detail.status == "tersedia")
-                        "Tersedia"
+                        stringResource(R.string.tersedia)
                     else
-                        "Terjual",
+                        stringResource(R.string.terjual),
 
                 onValueChange = {},
                 readOnly = true,
                 enabled = enabled,
-                label = { Text("Status") },
+                label = { Text(stringResource(R.string.status)) },
                 trailingIcon = {
 
                     ExposedDropdownMenuDefaults
@@ -207,9 +209,10 @@ fun FormHewan(
                     DropdownMenuItem(
                         text = {
                             Text(
-                                status.replaceFirstChar {
-                                    it.uppercase()
-                                }
+                                if (status == "tersedia")
+                                    stringResource(R.string.tersedia)
+                                else
+                                    stringResource(R.string.terjual)
                             )
                         },
                         onClick = {

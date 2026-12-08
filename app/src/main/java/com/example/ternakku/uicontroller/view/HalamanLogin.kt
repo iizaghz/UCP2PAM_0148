@@ -18,7 +18,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.uicontroller.viewmodel.LoginViewModel
 import com.example.ternakku.uicontroller.viewmodel.PenyediaViewModel
-
+import com.example.ternakku.R
+import androidx.compose.ui.res.stringResource
 @Composable
 fun LoginScreen(
     viewModel: LoginViewModel = viewModel(
@@ -76,29 +77,27 @@ fun LoginScreen(
                 Spacer(Modifier.height(16.dp))
 
                 Text(
-                    "TernakKU",
+                    text = stringResource(R.string.app_name),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    "Manajemen katalog peternakan",
-                    color = MaterialTheme.colorScheme
-                        .onSurfaceVariant
+                    text = stringResource(R.string.app_subtitle),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             Spacer(Modifier.height(40.dp))
 
             Text(
-                "Selamat datang",
-                style =
-                    MaterialTheme.typography.headlineSmall,
+                text = stringResource(R.string.welcome),
+                style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                "Masuk untuk mengelola data ternak."
+                text = stringResource(R.string.login_description)
             )
 
             Spacer(Modifier.height(24.dp))
@@ -106,7 +105,7 @@ fun LoginScreen(
             OutlinedTextField(
                 value = state.email,
                 onValueChange = viewModel::updateEmail,
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.email)) },
                 leadingIcon = {
                     Icon(
                         Icons.Default.Email,
@@ -127,7 +126,7 @@ fun LoginScreen(
             OutlinedTextField(
                 value = state.password,
                 onValueChange = viewModel::updatePassword,
-                label = { Text("Password") },
+                label = { Text(stringResource(R.string.password)) },
                 leadingIcon = {
                     Icon(
                         Icons.Default.Lock,
@@ -149,7 +148,10 @@ fun LoginScreen(
                             else
                                 Icons.Default.Visibility,
                             contentDescription =
-                                "Tampilkan atau sembunyikan password"
+                                if (passwordVisible)
+                                    stringResource(R.string.hide_password)
+                                else
+                                    stringResource(R.string.show_password)
                         )
                     }
                 },
@@ -201,14 +203,14 @@ fun LoginScreen(
                     )
 
                 } else {
-                    Text("Masuk")
+                    Text(stringResource(R.string.btn_login))
                 }
             }
 
             Spacer(Modifier.height(40.dp))
 
             Text(
-                "TernakKU • Livestock Management",
+                stringResource(R.string.app_footer),
                 modifier = Modifier.align(
                     Alignment.CenterHorizontally
                 ),

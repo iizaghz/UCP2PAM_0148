@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.viewmodel.EditViewModel
 import com.example.ternakku.uicontroller.viewmodel.PenyediaViewModel
 
@@ -31,7 +33,7 @@ fun EditHewanScreen(
         topBar = {
 
             TernakTopAppBar(
-                title = "Edit Hewan",
+                title = stringResource(R.string.edit_hewan),
                 canNavigateBack = true,
                 navigateUp = onNavigateUp
             )
@@ -53,7 +55,7 @@ fun EditHewanScreen(
                 !viewModel.loadSuccess ->
                     ErrorContent(
                         message = state.error
-                            ?: "Gagal memuat data",
+                            ?: stringResource(R.string.gagal),
 
                         onRetry = viewModel::loadHewan
                     )
@@ -67,7 +69,7 @@ fun EditHewanScreen(
                         onSaveClick =
                             viewModel::updateHewan,
                         buttonText =
-                            "Simpan Perubahan"
+                            stringResource(R.string.btn_update)
                     )
                 }
             }

@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.viewmodel.EntryViewModel
 import com.example.ternakku.uicontroller.viewmodel.PenyediaViewModel
 
@@ -30,7 +32,7 @@ fun EntryHewanScreen(
         topBar = {
 
             TernakTopAppBar(
-                title = "Tambah Hewan",
+                title = stringResource(R.string.entry_hewan),
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
@@ -41,7 +43,7 @@ fun EntryHewanScreen(
             uiState = state,
             onValueChange = viewModel::updateUiState,
             onSaveClick = viewModel::addHewan,
-            buttonText = "Simpan Hewan",
+            buttonText = stringResource(R.string.btn_submit),
             modifier = Modifier.padding(padding)
         )
     }
